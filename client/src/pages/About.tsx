@@ -11,10 +11,8 @@ export default function About() {
         <div className="container flex items-center justify-between py-4">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
-              <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-                <Code2 className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-bold text-lg text-gray-900">Precision Tech</span>
+              <img src="/logo.png" alt="White Lotus Software" className="h-8 w-auto" />
+              <span className="font-bold text-lg text-gray-900">White Lotus Software</span>
             </div>
           </Link>
           <div className="hidden md:flex items-center gap-8">
@@ -33,9 +31,9 @@ export default function About() {
       <section className="py-20 md:py-28 bg-gradient-to-br from-blue-50 to-blue-100">
         <div className="container">
           <div className="max-w-3xl">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              About Precision Tech
-            </h1>
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            About White Lotus Software
+          </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
               We're a team of experienced software engineers and project managers dedicated to delivering premium technology solutions for Australian businesses. With 15 years of combined expertise, we transform complex challenges into elegant, scalable solutions.
             </p>
@@ -250,10 +248,8 @@ export default function About() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-                  <Code2 className="w-5 h-5 text-white" />
-                </div>
-                <span className="font-bold text-white">Precision Tech</span>
+                <img src="/logo.png" alt="White Lotus Software" className="h-8 w-auto" />
+                <span className="font-bold text-white">White Lotus Software</span>
               </div>
               <p className="text-sm">Premium software solutions for Australian businesses</p>
             </div>
@@ -279,7 +275,7 @@ export default function About() {
             </div>
           </div>
           <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>&copy; 2026 Precision Tech Studio. All rights reserved.</p>
+            <p>&copy; 2026 White Lotus Software. All rights reserved.</p>
           </div>
         </div>
       </footer>

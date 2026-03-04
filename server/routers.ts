@@ -4,6 +4,9 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { notifyOwner } from "./_core/notification";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const appRouter = router({
   system: systemRouter,
@@ -27,15 +30,32 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         try {
-          // Send notification to owner
+          // Send email to White Lotus Software
+          const emailResult = await resend.emails.send({
+            from: "noreply@whitelotus.space",
+            to: "info@whitelotus.space",
+            subject: `New Inquiry from ${input.name}`,
+            html: `
+              <h2>New Inquiry Received</h2>
+              <p><strong>Name:</strong> ${input.name}</p>
+              <p><strong>Email:</strong> ${input.email}</p>
+              <p><strong>Message:</strong></p>
+              <p>${input.message.replace(/\n/g, "<br />")}</p>
+              <hr />
+              <p><em>This email was sent from the White Lotus Software website contact form.</em></p>
+            `,
+          });
+
+          if (emailResult.error) {
+            console.error("Resend error:", emailResult.error);
+            throw new Error("Failed to send email");
+          }
+
+          // Also send notification to owner
           await notifyOwner({
             title: "New Inquiry Received",
             content: `Name: ${input.name}\nEmail: ${input.email}\nMessage: ${input.message}`,
           });
-
-          // TODO: Send email to info@whitelotus.space
-          // This would require setting up email service integration
-          // For now, the notification to owner serves as the alert
 
           return {
             success: true,

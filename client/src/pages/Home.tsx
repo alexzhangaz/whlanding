@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Code2, Zap, Users, Shield, TrendingUp, Mail, 
 import { useState } from "react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { Link } from "wouter";
 
 /**
  * Design Philosophy: Modern B2B SaaS with Premium Feel
@@ -19,15 +20,16 @@ export default function Home() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   
-  // tRPC mutation for sending inquiry (will be implemented in backend)
+  // tRPC mutation for sending inquiry
   const sendInquiry = trpc.inquiries.submit.useMutation({
     onSuccess: () => {
-      toast.success("Thank you for your inquiry! We'll contact you within 24 hours.");
+      toast.success("Thank you for your inquiry! We will contact you soon.");
       setFormData({ name: "", email: "", message: "" });
       setIsSubmitting(false);
     },
-    onError: () => {
-      toast.error("Failed to submit inquiry. Please try again.");
+    onError: (error) => {
+      console.error("Inquiry submission error:", error);
+      toast.error("Failed to submit. Please email info@whitelotus.space");
       setIsSubmitting(false);
     },
   });
@@ -36,6 +38,10 @@ export default function Home() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
       toast.error("Please fill in all fields");
+      return;
+    }
+    if (formData.message.length < 10) {
+      toast.error("Message must be at least 10 characters");
       return;
     }
     setIsSubmitting(true);
@@ -52,10 +58,8 @@ export default function Home() {
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-b border-gray-200">
         <div className="container flex items-center justify-between py-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-              <Code2 className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-bold text-lg text-gray-900">Precision Tech</span>
+            <img src="/logo.png" alt="White Lotus Software" className="h-8 w-auto" />
+            <span className="font-bold text-lg text-gray-900">White Lotus Software</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#services" className="text-gray-600 hover:text-gray-900 transition">Services</a>
@@ -80,18 +84,22 @@ export default function Home() {
         <div className="relative container py-24 md:py-32">
           <div className="max-w-3xl">
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              Certainty in Delivery <span className="text-blue-700">× AI-Powered</span>
+              Transform Your Business with <span className="text-pink-600">AI-Powered Solutions</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
               Premium software solutions for Australian SMEs and startups. 10 years of development expertise + 5 years of project management excellence. Every project delivered on time, on quality, on budget.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-blue-700 hover:bg-blue-800 text-white">
-                Start Today <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-gray-300 text-gray-900">
-                View Case Studies
-              </Button>
+              <a href="#contact" className="inline-block">
+                <Button size="lg" className="bg-pink-600 hover:bg-pink-700 text-white">
+                  Start Today <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </a>
+              <Link href="/case-studies">
+                <Button size="lg" variant="outline" className="border-gray-300 text-gray-900">
+                  View Case Studies
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -116,7 +124,7 @@ export default function Home() {
               />
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
-                  <Zap className="w-6 h-6 text-teal-500" />
+                  <Zap className="w-6 h-6 text-pink-500" />
                   <CardTitle>AI Business Process Automation</CardTitle>
                 </div>
                 <CardDescription>2-8 weeks to production</CardDescription>
@@ -124,19 +132,19 @@ export default function Home() {
               <CardContent className="space-y-4">
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Agentic Workflows</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">RPA + LLM Deep Integration</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">2026 Privacy Act Compliance</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Quantifiable ROI</span>
                   </li>
                 </ul>
@@ -154,7 +162,7 @@ export default function Home() {
               />
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
-                  <Code2 className="w-6 h-6 text-emerald-500" />
+                  <Code2 className="w-6 h-6 text-pink-500" />
                   <CardTitle>Low-Code + Advanced Custom</CardTitle>
                 </div>
                 <CardDescription>50% cost reduction, 2x faster delivery</CardDescription>
@@ -162,19 +170,19 @@ export default function Home() {
               <CardContent className="space-y-4">
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Hybrid Development Model</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Rapid MVP Validation</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Complex System Integration</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Flexible Iteration & Scaling</span>
                   </li>
                 </ul>
@@ -192,7 +200,7 @@ export default function Home() {
               />
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
-                  <TrendingUp className="w-6 h-6 text-amber-500" />
+                  <TrendingUp className="w-6 h-6 text-pink-500" />
                   <CardTitle>Legacy System Modernization</CardTitle>
                 </div>
                 <CardDescription>Smooth transition, minimal risk</CardDescription>
@@ -200,19 +208,19 @@ export default function Home() {
               <CardContent className="space-y-4">
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Progressive Modernization</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">API-First Architecture</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Data Migration & Validation</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-pink-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">Business Continuity Assurance</span>
                   </li>
                 </ul>
@@ -234,21 +242,21 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 <div className="flex gap-4">
-                  <Shield className="w-6 h-6 text-blue-700 flex-shrink-0 mt-1" />
+                  <Shield className="w-6 h-6 text-pink-600 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">15 Years Combined Experience</h3>
-                    <p className="text-gray-600">10 years development + 5 years project management = guaranteed quality delivery</p>
+                    <h3 className="font-semibold text-gray-900 mb-1">15 Years of Industry Experience</h3>
+                    <p className="text-gray-600">10 years development + 5 years project management ensuring high-quality delivery</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <Users className="w-6 h-6 text-blue-700 flex-shrink-0 mt-1" />
+                  <Users className="w-6 h-6 text-pink-600 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Australia-Based Team</h3>
-                    <p className="text-gray-600">Deep expertise in Privacy Act, data sovereignty, and local compliance requirements</p>
+                    <h3 className="font-semibold text-gray-900 mb-1">Australian Local Team</h3>
+                    <p className="text-gray-600">Deep understanding of privacy laws, data sovereignty and local compliance requirements</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <TrendingUp className="w-6 h-6 text-blue-700 flex-shrink-0 mt-1" />
+                  <TrendingUp className="w-6 h-6 text-pink-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Transparent Collaboration</h3>
                     <p className="text-gray-600">Real-time project management, weekly updates, zero hidden costs</p>
@@ -256,18 +264,18 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 md:p-12">
+            <div className="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 md:p-12">
               <div className="space-y-6">
                 <div className="bg-white rounded-lg p-6 shadow-sm">
-                  <div className="text-3xl font-bold text-blue-700 mb-2">2-8 weeks</div>
+                  <div className="text-3xl font-bold text-pink-600 mb-2">2-8 weeks</div>
                   <p className="text-gray-600">AI automation project delivery</p>
                 </div>
                 <div className="bg-white rounded-lg p-6 shadow-sm">
-                  <div className="text-3xl font-bold text-blue-700 mb-2">50%</div>
+                  <div className="text-3xl font-bold text-pink-600 mb-2">50%</div>
                   <p className="text-gray-600">Cost reduction with low-code</p>
                 </div>
                 <div className="bg-white rounded-lg p-6 shadow-sm">
-                  <div className="text-3xl font-bold text-blue-700 mb-2">100%</div>
+                  <div className="text-3xl font-bold text-pink-600 mb-2">100%</div>
                   <p className="text-gray-600">Privacy Act compliance guarantee</p>
                 </div>
               </div>
@@ -315,7 +323,7 @@ export default function Home() {
                   <p className="text-gray-600">{caseStudy.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {caseStudy.metrics.map((metric, i) => (
-                      <span key={i} className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                      <span key={i} className="inline-block bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-sm font-medium">
                         {metric}
                       </span>
                     ))}
@@ -380,7 +388,7 @@ export default function Home() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-blue-700 hover:bg-blue-800 text-white"
+                    className="w-full bg-pink-600 hover:bg-pink-700 text-white"
                   >
                     {isSubmitting ? "Submitting..." : "Submit Inquiry"}
                   </Button>
@@ -397,10 +405,8 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-                  <Code2 className="w-5 h-5 text-white" />
-                </div>
-                <span className="font-bold text-white">Precision Tech</span>
+                <img src="/logo.png" alt="White Lotus Software" className="w-8 h-8" />
+                <span className="font-bold text-white">White Lotus Software</span>
               </div>
               <p className="text-sm">Premium software solutions for Australian businesses</p>
             </div>
@@ -431,7 +437,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>&copy; 2026 Precision Tech Studio. All rights reserved.</p>
+            <p>&copy; 2026 White Lotus Software. All rights reserved.</p>
           </div>
         </div>
       </footer>

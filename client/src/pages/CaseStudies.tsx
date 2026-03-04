@@ -116,10 +116,8 @@ export default function CaseStudies() {
         <div className="container flex items-center justify-between py-4">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
-              <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-                <Code2 className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-bold text-lg text-gray-900">Precision Tech</span>
+              <img src="/logo.png" alt="White Lotus Software" className="h-8 w-auto" />
+              <span className="font-bold text-lg text-gray-900">White Lotus Software</span>
             </div>
           </Link>
           <div className="hidden md:flex items-center gap-8">
@@ -262,10 +260,8 @@ export default function CaseStudies() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-                  <Code2 className="w-5 h-5 text-white" />
-                </div>
-                <span className="font-bold text-white">Precision Tech</span>
+                <img src="/logo.png" alt="White Lotus Software" className="h-8 w-auto" />
+                <span className="font-bold text-white">White Lotus Software</span>
               </div>
               <p className="text-sm">Premium software solutions for Australian businesses</p>
             </div>
@@ -291,7 +287,7 @@ export default function CaseStudies() {
             </div>
           </div>
           <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>&copy; 2026 Precision Tech Studio. All rights reserved.</p>
+            <p>&copy; 2026 White Lotus Software. All rights reserved.</p>
           </div>
         </div>
       </footer>
